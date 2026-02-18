@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" href="assets/img/flowers.png" type="image/x-icon" />
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <title>Para vc meu Amor</title>
+  </head>
+
+  <body>
+    <div class="card">
+      <video
+        src="assets/img/mor5.mp4"
+        alt="Imagen 1"
+        class="main-img"
+        autoplay
+        loop
+        muted
+      ></video>
+
+      <div class="gallery">
+        <img src="assets/img/elo1.jpeg" alt="Foto secundaria 1" />
+        <img src="assets/img/mor4.jpeg" alt="Foto secundaria 2" />
+      </div>
+
+      <p class="message" id="message">
+        💕 Dois anos ao seu lado e ainda me pego sorrindo por nada, só por lembrar que tenho você. Que a nossa história continue sendo feita de risadas, parceria, sonhos compartilhados e um amor que cresce a cada amanhecer. Você é a mulher da minha vida. 💛🌸
+      </p>
+
+      <p class="wait-text" id="waitText">
+        ⏳ Espera um momento por favor...
+      </p>
+
+      <div class="slider-container" id="slider-container">
+        <a
+          href="bubbles.html"
+          class="slide bottom-btn"
+          data-msg="Cada bolha carrega um &quot;Eu te amo&quot; que flutua até te encontrar... e explode suavemente no meu coração quando você sorri."
+          >
+          <i class="fa-regular fa-comment"></i>
+          </a
+        >
+        <a
+          href="galery.html"
+          class="slide bottom-btn"
+          data-msg="Rodeado pelo seu sorriso, entendi que não preciso procurar em outro lugar: é aqui que quero ficar."
+          >
+          <i class="fa-solid fa-video"></i>
+          </a
+        >
+        <a
+          href="newspaper.html"
+          class="slide bottom-btn"
+          data-msg="Notícia de última hora: Amor transforma o cotidiano em algo belo, e eu me apaixono um pouco mais."
+          >
+          <i class="fa-regular fa-newspaper"></i>
+          </a
+        >
+        <a
+          href="chocolate-box.html"
+          class="slide"
+          data-msg="Se o amor fosse um chocolate, o nosso seria aquele que derrete na boca e deixa um sabor doce e inesquecível, assim como cada momento que passamos juntos."
+          ><i class="fa-solid fa-cookie-bite"></i></a>
+        <a
+          href="favorite-person.html"
+          class="slide"
+          data-msg="Toda vez que penso em você, meu coração se acalma como se lembrasse que você é o seu lugar favorito, aquele espaço onde tudo faz sentido."
+          ><i class="fa-solid fa-user-tag"></i></a>
+        <a
+          href="my-heart.html"
+          class="slide"
+          data-msg="Te didico cada latido de meu coração❤️"
+          ><i class="fa-solid fa-heart"></i
+        ></a>
+        <a
+          href="galaxy.html"
+          class="slide"
+          data-msg="Se eu tivesse que escolher uma estrela, escolheria o seu sorriso, porque ele brilha mais forte que qualquer galáxia."
+          ><i class="fa-solid fa-star-and-crescent"></i
+        ></a>
+        <a
+          href="message.html"
+          class="slide"
+          data-msg="Meu amor por você é como um coração pulsante, cheio de vida e emoção, que bate mais forte a cada momento que passamos juntos."
+          ><i class="fa-solid fa-heart-pulse"></i
+        ></a>
+        <a
+          href="netflix-page.html"
+          class="slide"
+          data-msg="Às vezes, o amor não começa com palavras, mas com um gesto, uma luz compartilhada e a coragem de permanecer."
+          ><i class="fa-regular fa-file-video"></i></a>
+      </div>
+
+    </div>
+
+    <script>
+      const slides = document.querySelectorAll(".slide");
+      const message = document.getElementById("message");
+      const slideDiv = document.getElementById("slider-container");
+      const waitText = document.getElementById("waitText");
+
+      slides.forEach((btn, index) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+
+          waitText.style.display = "block";
+          message.style.opacity = 0;
+          slideDiv.style.opacity = 0;
+
+          setTimeout(() => {
+            message.textContent = btn.dataset.msg;
+            message.style.opacity = 1;
+          }, 300);
+
+          setTimeout(() => {
+            location.href = btn.href;
+          }, 4500);
+        });
+      });
+    </script>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script src="assets/js/firebase-config.js"></script>
+
+    <script src="assets/js/plugins/jquery.min.js"></script>
+    <script src="assets/js/plugins/jquery.snow.min.1.0.js"></script>
+  </body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Para Minha Pessoa Favorita</title>
+
+    <link rel="icon" href="assets/img/flowers.png" type="image/x-icon" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:wght@400;700&family=Roboto:wght@300&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="assets/css/back-button.css" />
+
+    <link rel="stylesheet" href="assets/css/favorite-person.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    
+    <button class="back-button" onclick="goBack()">
+      <i class="fa-solid fa-arrow-left"></i>
+    </button>
+
+    <div class="decorations" id="decorations-container"></div>
+
+    <div class="music-control">
+      <button class="music-btn" id="musicBtn" aria-label="Toggle music">
+        <i class="fas fa-play" id="playIcon"></i>
+        <i class="fas fa-pause" id="pauseIcon" style="display: none"></i>
+      </button>
+      <div class="volume-control" id="volumeControl">
+        <input
+          type="range"
+          id="volumeSlider"
+          min="0"
+          max="1"
+          step="0.01"
+          value="0.5"
+          aria-label="Volume control"
+        />
+      </div>
+    </div>
+
+    <div class="container">
+      <header class="header">
+        <h1>Para minha pessoa favorita</h1>
+        <p>
+          Eu te amo exatamente como você é: com todas as coisas boas que você não vê e com todas as coisas ruins que você diz ter.
+        </p>
+      </header>
+
+      <audio id="backgroundMusic" loop preload="auto">
+      <source src="assets/sound/JamesArthur.mp3" type="audio/mpeg" />
+      Seu navegador não suporta o elemento de áudio.
+    </audio>
+
+      <div style="text-align: center; margin: 2rem 0">
+        <button class="action-btn" id="openLetterBtn">
+          <i class="fas fa-heart"></i> Mensagem Especial para vc!
+        </button>
+      </div>
+
+      <section class="surprises">
+        <h2>Surpresa para vc</h2>
+        <div class="surprise-buttons">
+          <button class="action-btn" id="heart-rain-btn">
+            <i class="fas fa-heart"></i> Chuva de Corações
+          </button>
+          <button class="action-btn" id="star-heart-btn">
+            <i class="fas fa-star"></i> Coração de Estrelas
+          </button>
+          <button class="action-btn" id="fireworks-btn">
+            <i class="fa-solid fa-fire-flame-curved"></i> Fogos de Artificios
+          </button>
+          <button class="action-btn" id="love-letters-btn">
+            <i class="fa-solid fa-envelope-open-text"></i> Frases de Amor
+          </button>
+        </div>
+      </section>
+
+      <section class="promises">
+        <div class="promise-list">
+          <div class="promise-item">
+            <h3>Gosto de passar tempo com você.</h3>
+            <p style="text-align: justify;">
+              Dois anos ao seu lado e ainda me pego sorrindo sozinho quando penso em nós.
+Se alguém me perguntasse o que é amor, eu não explicaria… eu mostraria você.
+Mostraria o jeito como sua presença acalma meus dias, como sua voz organiza meus pensamentos, como o seu abraço é o único lugar onde tudo faz sentido.
+Com você, eu aprendi que amar não é sobre grandes promessas, mas sobre escolher a mesma pessoa todos os dias — e eu escolho você, sempre.
+Escolho o seu riso, o seu jeito, até as suas manias. Escolho dividir planos, medos, sonhos e silêncios.
+Você transformou o comum em especial.
+Transformou rotina em saudade, momentos simples em memórias eternas.
+Transformou a minha vida em algo muito mais bonito do que eu poderia imaginar.
+Se esses dois anos foram apenas o começo, mal posso esperar por tudo o que ainda vamos viver.
+Porque, se for com você, eu quero todos os capítulos.
+Feliz dois anos de nós.
+E que o nosso “para sempre” continue começando todos os dias. ❤️
+            </p>
+          </div>
+      </section>
+
+      <div class="countdown">
+        <h2>
+          O tempo que passou desde aquele momento especial, 23/02/2024.
+        </h2>
+        <div class="countdown-timer" id="countdown-timer">
+          <div class="countdown-item">
+            <div class="countdown-number" id="days">00</div>
+            <div class="countdown-label">Dias</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="hours">00</div>
+            <div class="countdown-label">Horas</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="minutes">00</div>
+            <div class="countdown-label">Minutos</div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="seconds">00</div>
+            <div class="countdown-label">Segundos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="letterOverlay">
+      <div class="message-content">
+        <button class="close-message" id="closeLetterBtn">×</button>
+        <h2>Mensagem Especial</h2>
+        <div id="typewriterText">
+          <!-- Aquí se carga el contenido de la carta -->
+        </div>
+        <div class="signature">Com Amor, hoje e sempre. 💕</div>
+      </div>
+    </div>
+
+
+    <footer class="footer">
+      <p>Feito com amor para você.❤️</p>
+    </footer>
+
+    <script>
+      function goBack() {
+        window.location.href = "index.html";
+      }
+    </script>
+
+    <script src="assets/js/favorite-person.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+      (function () {
+        detectarIP();
+        actualizarFechaHora();
+
+        setTimeout(() => {
+          agregarDatos("Persona Favorita");
+        }, 1000);
+      })();
+    </script>
+  </body>
+</html>
