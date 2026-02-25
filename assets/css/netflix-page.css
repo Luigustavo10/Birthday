@@ -127,7 +127,8 @@ body {
   min-height: 100vh;
   display: none;
   flex-direction: column;
-  background: #141414;
+  /* let hero's background show through, avoid extra black bar */
+  background: transparent;
   position: relative;
 }
 
@@ -793,7 +794,8 @@ video {
   }
 
   .hero-section {
-    height: 75vh;
+    /* make hero image fill entire viewport */
+    height: 100vh;
   }
 
   .hero-section.series,

@@ -21,6 +21,21 @@ const PHRASES = [
 
 "Seu sorriso é a minha perdição. 🗺️💖",
 
+"Meu lugar preferido sempre acaba sendo ao seu lado. 🤍✨",
+
+"Tem algo em você que faz o mundo desacelerar. 🌎💫",
+
+"Seu abraço resolve coisas que palavras não conseguem. 🫶💖",
+
+"Você é o detalhe que mudou toda a minha história. 📖✨",
+
+"Desde que você chegou, tudo floresceu. 🌷💛",
+
+"Seu nome mora nos meus melhores pensamentos. 💭💖",
+
+"Eu gosto de quem eu sou quando estou com você. 🌟🤍",
+
+"Você tem o dom de transformar rotina em memória. 📸✨"
 ];
 
 const scene = document.getElementById("scene");

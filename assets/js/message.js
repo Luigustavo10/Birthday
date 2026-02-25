@@ -12,7 +12,7 @@ const phrases = [
 
 "Você é meu sonho realizado", 
 
-"Eu te amo mais que Um Big tasty do MC",
+"Eu te amo mais que Um Big tasty",
 ];
 
 // Variables

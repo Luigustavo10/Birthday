@@ -429,30 +429,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const infoButton = document.getElementById("info-button");
   const infoModal = document.getElementById("info-modal");
   const closeModal = document.getElementById("close-modal");
-  const episodeModal = document.getElementById("episode-modal");
-  const closeEpisodeModal = document.getElementById("close-episode-modal");
-  const episodeModalImage = document.getElementById("episode-modal-image");
-  const episodeModalTitle = document.getElementById("episode-modal-title");
-  const episodeModalDescription = document.getElementById(
-    "episode-modal-description",
-  );
   const videoPlayer = document.getElementById("video-player");
   const closeVideo = document.getElementById("close-video");
   const romanticVideo = document.getElementById("romantic-video");
-  const episodeThumbs = document.querySelectorAll(".episode-thumb");
   const heroSection = document.querySelector(".hero-section");
-  const episodesSection = document.querySelector(".episodes-section");
   const musicPlayerSection = document.getElementById("music-player-section");
   const startDate = new Date("2024-01-01T00:00:00");
   let counterInterval;
-
-  const episodeData = {
-    1: {
-      title: "1. Bajo la luz del corazón",
-      description:
-        "Un instante breve, pero lleno de significado, donde el tiempo parece detenerse.",
-    },
-  };
 
   profileCards.forEach((card) => {
     card.addEventListener("click", function () {
@@ -494,11 +477,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const seriesTitle = document.querySelector(".series-title");
     const yearDuration = document.querySelector(".year-duration");
     const seriesDescription = document.querySelector(".series-description");
-    const episodesTitle = document.querySelector(".episodes-title");
-    const episodesRow = document.querySelector(".episodes-row");
     playButton.style.display = "none";
     infoButton.style.display = "none";
-    episodesSection.style.display = "none";
     musicPlayerSection.style.display = "none";
     let listaContent = document.querySelector(".lista-content");
     if (listaContent) listaContent.remove();
@@ -514,16 +494,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "Você é o tesouro mais precioso que possuo. Prometo cuidar de você e estar ao seu lado em todos os momentos, bons e ruins. ♥";
       playButton.style.display = "flex";
       infoButton.style.display = "flex";
-      episodesSection.style.display = "block";
-      episodesTitle.textContent = "Episodios";
-      episodesRow.innerHTML = `                        <div class="episode-thumb" data-episode="1" data-image="${rutaAssets}img/cover-2.png">
-                            <img src="${rutaAssets}img/cover-2.png" alt="Episodio 1" />
-                            <div class="episode-number">1</div>
-                            <div class="episode-duration">Uma eternidade</div>
-                            <div class="episode-overlay">1. Sob a luz do coração</div>
-                        </div>
-                    `;
-      attachEpisodeListeners();
     } else if (section === "series") {
       seriesLabel.style.display = "none";
       seriesTitle.textContent = "";
@@ -553,15 +523,30 @@ document.addEventListener("DOMContentLoaded", function () {
       let listaContent = document.createElement("div");
       listaContent.className = "lista-content";
       listaContent.innerHTML = `
-                        <h1 class="lista-title">Razones por las que te amo</h1>
-                        <p class="lista-subtitle">Cada día descubro más motivos para quererte. Aquí hay algunos que iluminan mi corazón. ♥</p>
+                        <h1 class="lista-title">Razões por que eu te amo</h1>
+                        <p class="lista-subtitle">Cada dia descubro mais motivos para te amar. Aqui estão alguns que iluminam meu coração. ♥</p>
                         <ul class="lista-reasons">
-                            <li>Por tu sonrisa</li>
-                            <li>Por tu mirada</li>
-                            <li>Por tu valentía</li>
-                            <li>Por tu escencia</li>
-                            <li>Por tu ternura</li>
-                            <li>Por tu voz</li>
+                            <li>Pelo seu sorriso</li>
+                            <li>Pelo seu olhar</li>
+                            <li>Pela sua valentia</li>
+                            <li>Pela sua essência</li>
+                            <li>Pela sua ternura</li>
+                            <li>Pela sua voz</li>
+                            <li>Pelo seu carinho</li>
+                            <li>Pela sua força</li>
+                            <li>Pela sua luz</li>
+                            <li>Pela sua alegria</li>
+                            <li>Pelo seu jeito de ser</li>
+                            <li>Pela sua generosidade</li>
+                            <li>Pelo seu abraço</li>
+                            <li>Pela sua sinceridade</li>
+                            <li>Pelo seu amor</li>
+                            <li>Pela sua companhia</li>
+                            <li>Pela sua doçura</li>
+                            <li>Pela sua determinação</li>
+                            <li>Pela sua sensibilidade</li>
+                            <li>Pelo seu coração</li>
+                            <li>Pelo nosso amor</li>
                         </ul>
                     `;
       heroSection.appendChild(listaContent);
@@ -570,38 +555,19 @@ document.addEventListener("DOMContentLoaded", function () {
     if (section !== "lista") {
       heroSection.querySelector(".series-content").style.display = "block";
     }
-    function attachEpisodeListeners() {
-      const newThumbs = document.querySelectorAll(".episode-thumb");
-      newThumbs.forEach((thumb) => {
-        thumb.addEventListener("click", function () {
-          const episode = this.getAttribute("data-episode");
-          const imageUrl = this.getAttribute("data-image");
-          const data = episodeData[episode];
-          if (data) {
-            episodeModalImage.src = imageUrl;
-            episodeModalTitle.textContent = data.title;
-            episodeModalDescription.textContent = data.description;
-            episodeModal.style.display = "flex";
-          }
-        });
-      });
-    }
-    if (section === "inicio") {
-      attachEpisodeListeners();
-    }
+
   }
 
   updateSection("inicio");
 
-  //   playButton.addEventListener("click", function () {
-  //     wasMusicPlaying = window.profilePlayer.isPlaying;
-  //     if (wasMusicPlaying) {
-  //       window.profilePlayer.togglePlay();
-  //     }
-  //     videoPlayer.style.display = "flex";
-
-  //     romanticVideo.play();
-  //   });
+  playButton.addEventListener("click", function () {
+    wasMusicPlaying = window.profilePlayer.isPlaying;
+    if (wasMusicPlaying) {
+      window.profilePlayer.togglePlay();
+    }
+    videoPlayer.style.display = "flex";
+    romanticVideo.play();
+  });
 
   infoButton.addEventListener("click", function () {
     infoModal.style.display = "flex";
@@ -611,9 +577,6 @@ document.addEventListener("DOMContentLoaded", function () {
     infoModal.style.display = "none";
   });
 
-  closeEpisodeModal.addEventListener("click", function () {
-    episodeModal.style.display = "none";
-  });
 
   closeVideo.addEventListener("click", function () {
     videoPlayer.style.display = "none";
@@ -626,23 +589,10 @@ document.addEventListener("DOMContentLoaded", function () {
     wasMusicPlaying = false;
   });
 
-  episodeThumbs.forEach((thumb) => {
-    thumb.addEventListener("click", function () {
-      const episode = this.getAttribute("data-episode");
-      const imageUrl = this.getAttribute("data-image");
-      const data = episodeData[episode];
-      if (data) {
-        episodeModalImage.src = imageUrl;
-        episodeModalTitle.textContent = data.title;
-        episodeModalDescription.textContent = data.description;
-        episodeModal.style.display = "flex";
-      }
-    });
-  });
+
 
   window.addEventListener("click", function (event) {
     if (event.target === infoModal) infoModal.style.display = "none";
-    if (event.target === episodeModal) episodeModal.style.display = "none";
     if (event.target === videoPlayer) {
       videoPlayer.style.display = "none";
       romanticVideo.pause();
@@ -652,8 +602,6 @@ document.addEventListener("DOMContentLoaded", function () {
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") {
       if (infoModal.style.display === "flex") infoModal.style.display = "none";
-      if (episodeModal.style.display === "flex")
-        episodeModal.style.display = "none";
       if (videoPlayer.style.display === "flex") {
         videoPlayer.style.display = "none";
         romanticVideo.pause();

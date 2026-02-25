@@ -16,7 +16,7 @@ const textoAnillo =
   "Eu te amo com todo o meu coração e alma, para sempre, meu amor!";
 
 const mensajesAmor = [
-  "EU TE AMO",
+"EU TE AMO",
 
 "EU TE QUERO",
 
@@ -86,7 +86,7 @@ const mensajesAmor = [
 
 "MEU COMPLEMENTO",
 
-"MINHA LARANJA",
+"MINHA PRIVADA ENTUPPIDA",
 
 "MINHA GÊMEA",
 
@@ -626,17 +626,17 @@ const manejarInteraccion = (e) => {
   contadorToques++;
   if (contadorToques === 5) {
     document.getElementById("instrucciones").textContent =
-      "¡Eres increíble! Cada toque es un latido de mi corazón ❤️";
+      "Você é incrível! Cada toque seu é uma batida do meu coração.❤️";
   } else if (contadorToques === 10) {
     document.getElementById("instrucciones").textContent =
-      "Eres el amor de mi vida 💖";
+      "É o AMor da Minha vida 💖";
   } else if (contadorToques >= 15) {
     const mensajes = [
-      "Mi corazón late por ti",
-      "Eres mi sueño hecho realidad",
-      "Eres mi todo",
-      "Te amo más cada día",
-      "Eres mi razón de ser",
+      "Meu coração bate por vc!",
+      "è um sonho realizado ter vc na minha vida",
+      "è meu tudo",
+      "Te amo mais cada dia",
+      "É minha rzão de ser",
     ];
     document.getElementById("instrucciones").textContent =
       mensajes[Math.floor(Math.random() * mensajes.length)];
@@ -649,13 +649,12 @@ const crearExplosionTexto = (e) => {
 
   const textosAmor = [
     "TE AMO",
-    "ERES MÍA",
-    "MI AMOR",
-    "PARA SIEMPRE",
-    "MI VIDA",
-    "MI TODO",
-    "MI CORAZÓN",
-    "MI ALMA",
+    "MINHA VIDA",
+    "MEU AMOR",
+    "PARA SEMPRE",
+    "MINHA PRIVADA ENTUPIDA",
+    "MEU TUDO",
+    "MEU CORAÇÃO",
   ];
   const textoAleatorio =
     textosAmor[Math.floor(Math.random() * textosAmor.length)];

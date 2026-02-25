@@ -38,7 +38,7 @@ function openLetterModal() {
   const typewriterText = document.getElementById("typewriterText");
   typewriterText.innerHTML = "";
 
-  const letterContent = `Parei para te admirar enquanto você sorria, e que sorriso precioso você tem, posso dizer que você traz luz aos dias escuros, que faz meus olhos felizes cada vez que te olham, que contagia alegria um dia chato.`;
+  const letterContent = `Parei por um instante apenas para te admirar enquanto você sorria… e foi impossível não perceber o quão precioso é o seu sorriso. Ele tem uma luz própria, daquelas que iluminam até os dias mais escuros e aquecem o coração sem esforço algum. Posso dizer, com toda certeza, que seus sorrisos tornam meus olhos mais felizes cada vez que encontram os seus. Há algo no seu jeito que transforma um dia comum em especial e que consegue espalhar alegria até nos momentos mais simples.`;
 
   const texts = letterContent.split("\\n").filter((line) => line.trim() !== "");
 
